@@ -1,0 +1,44 @@
+KAGE: ECHOES OF THE LOST WORLD - WINDOWS CROSS-BUILD REPORT
+============================================================
+Host: Debian GNU/Linux 13 (trixie) x86_64, kernel 5.10.134
+Build date: 2026-12-01 (Asia/Bangkok)
+Toolchain: node v24.22.3, npm 11.19.1, electron-builder 25.1.8,
+           app-builder-bin 5.0.0-alpha.10, Electron 33.4.11 (win32 x64 dist),
+           NSIS 3.0.4.1 (native Linux makensis from electron-builder-binaries),
+           resedit 3.1.1 (pure-JS PE resource editor), esbuild, sharp, Tailwind CLI 4.
+
+METHOD (wine-free Debian -> Windows x64 cross-build)
+-----------------------------------------------------
+Docker and Wine are NOT available on this host (no docker binary, no root/sudo,
+Wine not installed). The standard electron-builder Wine path was replaced:
+
+1. makensis runs NATIVELY on Linux (electron-builder ships nsis-3.0.4.1 with a
+   linux/makensis binary) - no Wine needed to compile installers.
+2. Installer uninstaller: upstream runs the built installer once under Wine to
+   pre-generate the uninstaller. KAGE instead ships a custom installer.nsi
+   (copied from the upstream template + three surgical edits) that writes the
+   uninstaller at real install time on the user's machine (classic NSIS
+   `WriteUninstaller`), so the Wine uninstaller-extraction step is skipped.
+3. Executable icon/version info: `win.signAndEditExecutable: false` plus a
+   custom `afterPack` hook (resedit.mjs) applies icon.ico + version info to
+   the packaged KAGE-Echoes.exe using resedit (pure JavaScript) - replacing
+   rcedit/Wine.
+4. A placeholder file is File-included as "Uninstall KAGE-Echoes.exe" and is
+   overwritten by WriteUninstaller during installation on Windows.
+
+ARTIFACTS (release/windows/)
+----------------------------
+KAGE-Echoes-Setup-x64.exe     81,416,856 bytes  NSIS assisted installer (x64 app)
+KAGE-Echoes-Portable-x64.exe  81,226,218 bytes  portable, no-install run
+win-unpacked/                                   fully runnable app directory (270 MB)
+SHA256SUMS.txt                                  sha256 of both installers
+evidence/runtime-menu-rendered.png              runtime screenshot (see report)
+
+Build commands:
+  cd desktop && npm run dist        (builds renderer + electron + icon, then
+                                      electron-builder --win --x64)
+
+SIGNING
+-------
+Code signing is NOT performed: no signing certificate exists. The executables
+are NOT signed and must not be presented as signed.

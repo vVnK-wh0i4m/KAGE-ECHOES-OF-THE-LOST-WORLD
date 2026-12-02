@@ -1,0 +1,4 @@
+b70c379b717b426b8f1287eb06529a8258f406ce5abab6fcc517a4d24f12538b  KAGE-Echoes-Source.zip
+135f995d0b575b4735d4bc273f06166e5bfbe6c571bf31aeffb19c37ee3b08a0  START.bat
+a116ef922febddb22d4e41ac6a43b5ca58fdc7fb0674fe3f96afee234f8078be  KAGE-Echoes-Portable-x64.exe
+67955dd1428a388c3eff204c50dd2f959cadb5e85953af8e67966687172234a7  KAGE-Echoes-Setup-x64.exe
