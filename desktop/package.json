@@ -1,0 +1,25 @@
+{
+  "name": "kage-echoes-desktop",
+  "productName": "KAGE Echoes of the Lost World",
+  "version": "2.0.0",
+  "description": "KAGE: Echoes of the Lost World - desktop edition (Electron runtime)",
+  "author": "KAGE Studio",
+  "license": "MIT",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i tailwind.css -o dist/ui.css --minify",
+    "build:renderer": "node build.mjs",
+    "build:electron": "node build-electron.mjs",
+    "build:icon": "node gen-icon.mjs && node gen-ico.mjs",
+    "build:all": "npm run build:icon && npm run build:css && npm run build:renderer && npm run build:electron",
+    "start": "npm run build:all && electron electron/main.js",
+    "dist": "npm run build:all && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "resedit": "^2.0.0"
+  },
+  "dependencies": {}
+}

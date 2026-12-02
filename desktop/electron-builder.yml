@@ -1,0 +1,50 @@
+appId: com.kage.echoes
+productName: KAGE Echoes of the Lost World
+copyright: Copyright (c) 2026 KAGE Studio
+
+directories:
+  output: release/windows
+  buildResources: build
+
+files:
+  - dist/**
+  - electron/**
+  - package.json
+
+compression: normal
+
+# Wine-free cross-build (Debian x86_64 -> Windows x64):
+#  - makensis runs natively on Linux (electron-builder ships it)
+#  - custom installer.nsi writes the uninstaller at install time
+#    (skips running the installer under Wine to pre-generate it)
+#  - exe icon/version applied via resedit.mjs afterPack hook (replaces rcedit/Wine)
+
+afterPack: ./resedit.mjs
+
+win:
+  executableName: KAGE-Echoes
+  signAndEditExecutable: false
+  icon: build/icon.png
+  requestedExecutionLevel: asInvoker
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  script: installer.nsi
+  artifactName: KAGE-Echoes-Setup-x64.exe
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: KAGE Echoes
+  uninstallDisplayName: "KAGE: Echoes of the Lost World"
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: KAGE-Echoes-Portable-x64.exe
